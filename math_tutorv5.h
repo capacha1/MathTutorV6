@@ -1,0 +1,33 @@
+
+/********************************************************************************************************************************************
+ Program....: MathTutorV5
+ Programmers: Cameron Pacha
+ Section....: 2 10:00am
+ Date.......: 2026.11.13
+ GitHub Repo: https://github.com/capacha1/MathTutorV5
+ Description: An easy math tutor for young children. In version 3, it displays the program's intro, gets the full user's name,
+              asks a simple question of + - * or /, tells them if they are correct or incorrect, asks if they want to go again,
+              repeats if they do,and mathLevels up or down if they get 3 correct or incorrect. After answering allQuestions if the user submits no
+              then a summary report will appears. This shows the allQuestions they did the mathLevel they where on and amount of attempts.
+********************************************************************************************************************************************/
+
+#ifndef MATHTUTORV5_MATH_TUTORV5_H
+#define MATHTUTORV5_MATH_TUTORV5_H
+
+#include <string>
+#include <vector>
+
+using namespace std;
+
+void DisplayProgramIntro();
+
+string GetUserName();
+vector<int> GenerateRandomQuestion(int mathLevel);
+int GetNumericValue();
+bool GiveThreeAttempts(string userName, vector<int> &currentQuestion);
+void CheckForLevelChange(int &totalCorrect, int &totalIncorrect,
+                         int &Level);
+string AskToPlayAgain(string userName);
+void DisplaySummaryReport(const vector<vector<int>> &allQuestions);
+
+#endif //MATHTUTORV5_MATH_TUTORV5_H
