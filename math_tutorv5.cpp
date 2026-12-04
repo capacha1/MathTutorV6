@@ -17,7 +17,7 @@ Program....: MathTutorV6
 #include <cctype> // Used to change a string to lower
 #include <vector> // Allows for us to use the vector data type
 #include <iomanip> // this is needed for the set width command or setw
-#inclue <fstream> // include for file input and out
+#include <fstream> // include for file input and out
 #include <stdexcept> // error handling for the output
 
 #include "math_tutorv5.h" // header file with all the math tutor v5
@@ -27,6 +27,9 @@ using namespace std;
 const int MAX_ATTEMPTS = 3; //max number of attempts per question before displaying the answer
 
 const int LEVEL_RANGE_CHANGE = 5; // how much to increase or decrease the random number range per mathLevel
+
+const string FILE_NAME = "mathTutor.txt";
+
 
 // used to convert random number to a specific math type
 enum MathType {ADD = 1, SUB = 2, MULT = 3, DIV = 4};
@@ -256,7 +259,7 @@ string YesNoQuestion(string question) {
 }// end of AskToPlayAgain
 
 /************************************************************************************************
- * Display summary report after y or yes is is inputted
+ * Display summary report after y or yes is inputted
  * Params: 2D Vector of allQuestions
  * Return: void
  ***********************************************************************************************/
@@ -322,4 +325,15 @@ void DisplaySummaryReport(const vector<vector<int>> &allQuestions) {
 
 }//end of DisplaySummaryReport
 
-const string FILE_NAME = "mathTutor.txt";
+void SaveCurrentGame(string userName, const vector<vector<int>> &allQuestions) {
+    ofstream outFS; // Output file stream
+
+    string userInput = YesNoQuestion(userName + " would you like to go again yes = y | no = n? ");
+
+
+    // Open File
+    outFS.open(FILE_NAME);
+
+
+
+}
