@@ -1,6 +1,6 @@
 /********************************************************************************************************************************************
- Program....: MathTutorV5
- Programmers: Cameron Pacha
+ Program....: MathTutorV6
+ Programmers: Cameron Pacha and Connor Stolpe
  Section....: 2 10:00am
  Date.......: 2026.11.13
  GitHub Repo: https://github.com/capacha1/MathTutorV5
