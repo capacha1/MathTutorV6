@@ -17,6 +17,8 @@ Program....: MathTutorV6
 #include <cctype> // Used to change a string to lower
 #include <vector> // Allows for us to use the vector data type
 #include <iomanip> // this is needed for the set width command or setw
+#inclue <fstream> // include for file input and out
+#include <stdexcept> // error handling for the output
 
 #include "math_tutorv5.h" // header file with all the math tutor v5
 
@@ -319,3 +321,5 @@ void DisplaySummaryReport(const vector<vector<int>> &allQuestions) {
     cout << "Average Correct:    " << setw(5) << totalCorrect * 100 / allQuestions.size() << "%" << endl;
 
 }//end of DisplaySummaryReport
+
+const string FILE_NAME = "mathTutor.txt";
