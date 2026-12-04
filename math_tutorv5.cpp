@@ -328,12 +328,14 @@ void DisplaySummaryReport(const vector<vector<int>> &allQuestions) {
 void SaveCurrentGame(string userName, const vector<vector<int>> &allQuestions) {
     ofstream outFS; // Output file stream
 
-    string userInput = YesNoQuestion(userName + " would you like to go again yes = y | no = n? ");
-
-
     // Open File
     outFS.open(FILE_NAME);
 
+    string userInput = YesNoQuestion(userName + " would you like to go again yes = y | no = n? ");
 
+    if (!outFS.is_open()) {
+        cout << "Could not open file" << FILE_NAME << endl;
 
+        throw runtime_error("Could not open file" + FILE_NAME + " for writing.");
+    }
 }
