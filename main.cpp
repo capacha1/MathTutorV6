@@ -27,6 +27,7 @@ using namespace std;
 
 int main() {
 
+
     string userInput = "?"; // Does the user want another math problem
     string userName = "?"; // Gets the userName
 
@@ -65,11 +66,12 @@ int main() {
         // clearing the newline from the input buffer
         getline(cin, userInput);
 
-        userInput = AskToPlayAgain(userName);
-
+        userInput = YesNoQuestion(userName + " would you like to go again yes = y | no = n? ");
     } while (userInput == "y" || userInput == "yes"); // Go again if the user says "y" or "yes"
 
     DisplaySummaryReport(allQuestions);
+
+
 
     // End of program
     cout << endl;
