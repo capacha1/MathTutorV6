@@ -4,7 +4,8 @@
 - [Summary](#summary)
 - [Maintainers](#maintainers)
 - [New Concepts Used](#new-concepts-used)
-- [Console Output Example](#console-output-example)
+- [Console Output Examples](#console-output-examples)
+-   [Program Intro](#program-intro)
 -   [Leveling up](#leveling-up)
 -   [Leveling down](#leveling-down)
 -   [Invalid Number input](#invalid-number-input)
@@ -36,17 +37,25 @@ This is a Silly Simple Math Tutor for young children.
 
 
 ## New Concepts Used
-- Using a Do While
-- Using a While True
-- Using a For loop
-- New Includes like cctype and limits
-- Using Constants 
-- Using Breaks and Continues
-- Data Validation
-- setw commands 
-- vectors and 2D vectors
-- voids 
-- functions
+- functions (return type, parameters, arguments)
+- header file and protoypes
+- source file
+
+## New Features
+- divide main into many smaller functions
+- store prototypes in a header file
+- store all functions in a matching source file
+
+## Functions: ##
+| Function | What it does |
+|---|---|
+| 'DisplayGameIntro()' | Prints the welcome banner and somewhat silly math jokes. |
+| 'GetUserName()' | Asks for the user's name, greets them, and returns the name. |
+| 'GenerateRandomQuestion(mathLevel)' | Makes a random +, -, *, and / question based on the user's current level. |
+| ' GiveThreeAttempts(userName, currentQuestion)' | Gives the user up to 3 attempts at a question. |
+| ' CheckForLevelChange(totalCorrect, totatlIncorrect, mathLevel)' | Moves the user up a level after 3 correct answers, or down after three incorrect answers. |
+| ' AskToPlayAgain(userName) ' | Asks whether to keep playing and accepts only y, yes, n, or no in an capitalization. | 
+|DisplaySummaryReport(allQuestions) ' | Prints a table of every question with its level and attempts, followed by by the totals and a percent correct. |
 
 
 ## Leveling up
@@ -54,7 +63,7 @@ This is a Silly Simple Math Tutor for young children.
 ![image](https://github.com/user-attachments/assets/5d080404-892d-4570-a55d-d109c187e1c2)
 
 ## Leveling down
-![image] 
+![image](https://github.com/user-attachments/assets/8cf91710-b636-4ebb-87d5-522ac1ccf488)
 
 
 ## Invalid number input
@@ -76,4 +85,4 @@ Thanks for playing!
 End of program
 ```
 
-[Back to Top](#math-tutor-v3)
+[Back to Top](#math-tutor-v6)
