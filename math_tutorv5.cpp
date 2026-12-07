@@ -360,7 +360,8 @@ void SaveCurrentGame(string userName, const vector<vector<int>> &allQuestions) {
                   << allQuestions.at(i).at(1) << " "
                   << allQuestions.at(i).at(2) << " "
                   << allQuestions.at(i).at(3) << " "
-                  << allQuestions.at(i).at(4) << " " << endl;
+                  << allQuestions.at(i).at(4) << " "
+                  << allQuestions.at(i).at(5) << " " << endl;
         }
     outFS.close();
 
@@ -378,7 +379,11 @@ int LoadPreviousGame(string userName, vector<vector<int>> &allQuestions){
     string userInput;
     ifstream inFS;
     int mathLevel = 1; // Current mathLevel the user is on
-    int leftNum, mathSymbol, rightNum, correctAnswer;
+    int leftNum = 0;
+    int mathSymbol = 0;
+    int rightNum = 0;
+    int correctAnswer = 0;
+    int attempts = 0;
 
     // Opens the file
     inFS.open(FILE_NAME);
@@ -388,7 +393,7 @@ int LoadPreviousGame(string userName, vector<vector<int>> &allQuestions){
         return mathLevel;
     }
 
-    // Ask if they wan to load a save
+    // Ask if they want to load a save
 
     userInput = YesNoQuestion("Would you like to load your previous game? yes = y no = n:" );
 
@@ -403,8 +408,8 @@ int LoadPreviousGame(string userName, vector<vector<int>> &allQuestions){
     allQuestions.clear();
 
     // Reads a question then adds it to the 2D vector
-    while (inFS >> mathLevel >> leftNum >> mathSymbol >> rightNum >> correctAnswer) {
-        allQuestions.push_back({mathLevel, leftNum, mathSymbol, rightNum, correctAnswer});
+    while (inFS >> mathLevel >> leftNum >> mathSymbol >> rightNum >> correctAnswer >> attempts) {
+        allQuestions.push_back({mathLevel, leftNum, mathSymbol, rightNum, correctAnswer, attempts});
     }
 
     // Throws back an error if file cannot be found
