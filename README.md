@@ -83,11 +83,6 @@ This is a Silly Simple Math Tutor for young children.
 
 ![image](https://github.com/user-attachments/assets/950b319e-ca14-4029-b64f-71f7a18f1215)
 
-## Saving Game 
-![image](![SavingGame.png](../../OneDrive/Pictures/Screenshots/SavingGame.png))
-
-## Loading Previous Game
-![image](![LoadingPreviousGame.png](../../OneDrive/Pictures/Screenshots/LoadingPreviousGame.png))
 
 
 
