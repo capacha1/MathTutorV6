@@ -83,7 +83,6 @@ This is a Silly Simple Math Tutor for young children.
 
 ![image](https://github.com/user-attachments/assets/950b319e-ca14-4029-b64f-71f7a18f1215)
 
-![image](https://github.com/capacha1/MathTutorV5/blob/master/assets/LoadingPreviousGame.png)
 
 
 
