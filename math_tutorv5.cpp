@@ -190,7 +190,6 @@ bool GiveThreeAttempts(string userName, vector<int> &currentQuestion) {
         if (userAnswer == correctAnswer) { // Checks if user answer is correct
             cout << "\tCongrats, you got it correct!" << endl;
             isCorrect = true;
-
             currentQuestion.push_back(i);
             break;
         }
@@ -325,6 +324,12 @@ void DisplaySummaryReport(const vector<vector<int>> &allQuestions) {
 
 }//end of DisplaySummaryReport
 
+/************************************************************************************************
+ * Asks the user if they want to save the current game and stores there answers in a fiel
+ * Params: strings - userInput and ofstream
+ * Return: errors and where questions where saved
+ ***********************************************************************************************/
+
 void SaveCurrentGame(string userName, const vector<vector<int>> &allQuestions) {
 
     // Output file stream
@@ -344,6 +349,7 @@ void SaveCurrentGame(string userName, const vector<vector<int>> &allQuestions) {
     // Open File
     outFS.open(FILE_NAME);
 
+    // Throws back an error if file can't be found
     if (!outFS.is_open()) {
         throw runtime_error("Could not open file" + FILE_NAME + " for writing.");
     }
@@ -352,9 +358,61 @@ void SaveCurrentGame(string userName, const vector<vector<int>> &allQuestions) {
             outFS << allQuestions.at(i).at(0) << " "
                   << allQuestions.at(i).at(1) << " "
                   << allQuestions.at(i).at(2) << " "
-                  << allQuestions.at(i).at(3) << " " << endl;
+                  << allQuestions.at(i).at(3) << " "
+                  << allQuestions.at(i).at(4) << " " << endl;
         }
     outFS.close();
 
     cout << allQuestions.size() << " Questions were saved to " << FILE_NAME << "." << endl;
+    } // end of SaveCurrentGame
+
+/************************************************************************************************
+ * Loads previous game if available
+ * Params: 2D Vector of allQuestions
+ * Return: void
+ ***********************************************************************************************/
+
+int LoadPreviousGame(string userName, vector<vector<int>> &allQuestions){
+
+    string userInput;
+    ifstream inFS;
+    int mathLevel = 1; // Current mathLevel the user is on
+    int leftNum, mathSymbol, rightNum, correctAnswer;
+
+    // Opens the file
+    inFS.open(FILE_NAME);
+    if (!inFS.is_open()) {
+        cout << "It looks like you have never played the game before." << endl;
+        cout << "Good luck!" << endl;
+        return mathLevel;
     }
+
+    // Ask if they wan to load a save
+
+    userInput = YesNoQuestion("Would you like to load your previous game? yes = y no = n:" );
+
+    if (userInput == "n" || userInput == "no") {
+        cout << "Load game was cancelled." << endl;
+        inFS.close();
+        return mathLevel;
+    }
+
+    cout << "Loading game, please wait... " << endl;
+
+    allQuestions.clear();
+
+    // Reads a question then adds it to the 2D vector
+    while (inFS >> mathLevel >> leftNum >> mathSymbol >> rightNum >> correctAnswer) {
+        allQuestions.push_back({mathLevel, leftNum, mathSymbol, rightNum, correctAnswer});
+    }
+
+    // Throws back an error if file cannot be found
+    if (!inFS.is_open()) {
+        throw runtime_error("Something went wrong with reading the " + FILE_NAME + "file.");
+    }
+    inFS.close();
+
+    cout << allQuestions.size() << " Questions were loaded to " << FILE_NAME << "." << endl;
+
+    return mathLevel;
+}
