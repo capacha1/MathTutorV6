@@ -1,6 +1,6 @@
-#Connor Stolpe
-##Group Member: Cameron Pacha
-##Project: MathTutorV6
+# Connor Stolpe
+## Group Member: Cameron Pacha
+## Project: MathTutorV6
 
 ### Contribution and Effort:
 #### Cameron was a big help in the project and we were both able to contribute critically throughout the project.
