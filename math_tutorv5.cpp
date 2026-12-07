@@ -18,7 +18,7 @@ Program....: MathTutorV6
 #include <vector> // Allows for us to use the vector data type
 #include <iomanip> // this is needed for the set width command or setw
 #include <fstream> // include for file input and out
-#include <stdexcept> // error handling for the output
+#include <stdexcept> // error handling for the output for files
 
 #include "math_tutorv5.h" // header file with all the math tutor v5
 
@@ -326,16 +326,35 @@ void DisplaySummaryReport(const vector<vector<int>> &allQuestions) {
 }//end of DisplaySummaryReport
 
 void SaveCurrentGame(string userName, const vector<vector<int>> &allQuestions) {
-    ofstream outFS; // Output file stream
+
+    // Output file stream
+    ofstream outFS;
+
+    // Ask the user if they want to save
+    string userInput = YesNoQuestion(userName + " would you like to go save yes = y | no = n? ");
+
+    // Displays a message if no or n is slected and returns to main
+    if (userInput == "n" || userInput == "no") {
+        cout << "Saving the game was cancelled." << endl;
+        return;
+    }
+
+    cout << "Saving game, please wait..." << endl;
 
     // Open File
     outFS.open(FILE_NAME);
 
-    string userInput = YesNoQuestion(userName + " would you like to go again yes = y | no = n? ");
-
     if (!outFS.is_open()) {
-        cout << "Could not open file" << FILE_NAME << endl;
-
         throw runtime_error("Could not open file" + FILE_NAME + " for writing.");
     }
-}
+        // Writes a 2D vector to the file
+        for (int i = 0; i < allQuestions.size(); i++) {
+            outFS << allQuestions.at(i).at(0) << " "
+                  << allQuestions.at(i).at(1) << " "
+                  << allQuestions.at(i).at(2) << " "
+                  << allQuestions.at(i).at(3) << " " << endl;
+        }
+    outFS.close();
+
+    cout << allQuestions.size() << " Questions were saved to " << FILE_NAME << "." << endl;
+    }

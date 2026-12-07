@@ -17,6 +17,7 @@
 #include <cctype> // Used to change a string to lower
 #include <vector> // Allows for us to use the vector data type
 #include <iomanip> // this is needed for the set width command or setw
+#include <stdexcept> // error handling for the output for files
 
 #include "math_tutorv5.h" // header file with all the math tutor v5
 
@@ -68,6 +69,13 @@ int main() {
 
         userInput = YesNoQuestion(userName + " would you like to go again yes = y | no = n? ");
     } while (userInput == "y" || userInput == "yes"); // Go again if the user says "y" or "yes"
+
+    try {
+        SaveCurrentGame( userName, allQuestions );
+    } catch (runtime_error &e) {
+        cout << endl;
+        cout << e.what() << endl;
+    }
 
     DisplaySummaryReport(allQuestions);
 
