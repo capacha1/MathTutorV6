@@ -16,6 +16,7 @@ This is a Silly Simple Math Tutor for young children.
 - Display the program header
 - Tells a few jokes
 - Gets the user's name and welcomes to the user to the game
+- Asks user if they want to load their previous game
 - Displays a math question of +, -,*, or /
 - Gets the user's answer
 - Tells the user if they are correct
@@ -28,6 +29,7 @@ This is a Silly Simple Math Tutor for young children.
 - If user enters no after question summary report will appear
 - Summary report will show questions, level, attempts, and more
 - Everything is neatly displayed in functions at the bottom
+- Asks the user if the want to save
 - Says goodbye to the user
 
 
@@ -37,14 +39,14 @@ This is a Silly Simple Math Tutor for young children.
 
 
 ## New Concepts Used
-- functions (return type, parameters, arguments)
-- header file and protoypes
-- source file
+- Try and Catch
+- Saving a file
+- Loading a file
 
 ## New Features
-- divide main into many smaller functions
-- store prototypes in a header file
-- store all functions in a matching source file
+- Do Try code
+- Question to save your game
+- Output errors if not saved correctly
 
 ## Functions: ##
 | Function | What it does |
@@ -55,7 +57,9 @@ This is a Silly Simple Math Tutor for young children.
 | ' GiveThreeAttempts(userName, currentQuestion)' | Gives the user up to 3 attempts at a question. |
 | ' CheckForLevelChange(totalCorrect, totatlIncorrect, mathLevel)' | Moves the user up a level after 3 correct answers, or down after three incorrect answers. |
 | ' AskToPlayAgain(userName) ' | Asks whether to keep playing and accepts only y, yes, n, or no in an capitalization. | 
-|DisplaySummaryReport(allQuestions) ' | Prints a table of every question with its level and attempts, followed by by the totals and a percent correct. |
+|DisplaySummaryReport(allQuestions) '| Prints a table of every question with its level and attempts, followed by by the totals and a percent correct. |
+ |SaveCurrentGame(userName, allQuestions) '| Asks the user if they want to save the game. Then puts the users input into a file. |
+ |LoadPreviousGame(userName, allQuestions) '| Asks the user if they want to load their previous game. Then pulls the data from any saved file. |
 
 
 ## Leveling up
