@@ -83,10 +83,12 @@ This is a Silly Simple Math Tutor for young children.
 ![image](https://github.com/user-attachments/assets/950b319e-ca14-4029-b64f-71f7a18f1215)
 
 ## Save Game
-![image](https://github.com/capacha1/MathTutorV5/blob/master/assets/SavingGame.png)
+![image](https://github.com/user-attachments/assets/3bcbb8dd-8888-4766-ad10-97aab60ce225)
+
 
 ## Load Previous Game
-![image](https://github.com/capacha1/MathTutorV5/blob/master/assets/LoadingPreviousGame.png)
+![image](https://github.com/user-attachments/assets/7123f693-2790-4ef6-88d4-85ef8398b6dd)
+
 
 Thanks for playing!
 End of program
