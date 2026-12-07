@@ -1,4 +1,4 @@
-# Math Tutor V5 
+# Math Tutor V6
 
 <b>Table of Content</b>
 - [Summary](#summary)
@@ -32,6 +32,7 @@ This is a Silly Simple Math Tutor for young children.
 
 ## Maintainers 
 [@capacha1](https://github.com/capacha1) Cameron Pacha
+[@ConnorStolpe](https://github.com/ConnorStolpe) Connor Stolpe
 
 
 ## New Concepts Used
