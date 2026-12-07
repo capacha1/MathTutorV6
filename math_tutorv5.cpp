@@ -133,6 +133,7 @@ vector<int> GenerateRandomQuestion(int mathLevel) {
             cout << "Invalid question type: " << mathType << endl;
             cout << "Program ended with error " << endl;
             cout << "Please report this error to Cameron." << endl;
+            throw runtime_error("Invalid MathType: " + mathType);
             exit(-1); // end the program
     }
 
@@ -415,4 +416,5 @@ int LoadPreviousGame(string userName, vector<vector<int>> &allQuestions){
     cout << allQuestions.size() << " Questions were loaded to " << FILE_NAME << "." << endl;
 
     return mathLevel;
+
 }
